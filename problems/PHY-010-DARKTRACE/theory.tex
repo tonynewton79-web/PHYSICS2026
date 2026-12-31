@@ -1,0 +1,74 @@
+\input{header}
+\begin{document}
+\heading{I. Mathematical physics}{Fundamental Limits on the Gravitational Reconstruction of Invisible Substructure from Stellar Streams}
+\textbf{Abstract.} A stellar stream can record a velocity impulse while leaving its physical origin undetermined. We quantify this distinction for longitudinal encounters with a Plummer perturber. We give a geometric equivalence class, an explicit criterion for resolving the scale radius with linked stream crossings, and a Gaussian lower bound allowing correlated errors and unknown linear backgrounds. For an extended perturber of radius 80 pc passing at 60 pc, the longitudinal signal equals that of a point mass passing at 100 pc. The corresponding two-point worst-case root mean square error is at least 40 pc at any sampling density. We distinguish this structural obstruction from limitations arising solely from noisy observations.
+\sect{1. What the impulse identifies}
+Take a straight, stationary stream, and a perpendicular uniform flyby of speed $V>0$, mass $M>0$, closest separation $b\ge0$ and Plummer scale $a\ge0$, with $a^2+b^2>0$. The potential is $-GM/\sqrt{r^2+a^2}$. For a star at signed distance $s$ along the stream, hold its position fixed during the encounter. Writing $D=s^2+b^2+a^2$, integration gives
+\begin{equation}
+ k(s)=-GMs\int_{-\infty}^\infty(D+V^2t^2)^{-3/2}dt
+ =-\frac{2GM}{V}\frac{s}{s^2+b^2+a^2}.
+\end{equation}
+Indeed the primitive is $t/(D\sqrt{D+V^2t^2})$. This approximation neglects internal motion, the Galactic tide during the encounter and subsequent orbital evolution [1,2].
+\fig{.94}{limits.pdf}{\textbf{Figure 1.} Left, coincident profiles for the two geometries above at $M=10^7 M_\odot$ and $V=200$ km/s. Right, the lower bound of Section 3 as a fraction of the radius separation.}
+\newpage
+\sect{2. Linked encounters and unknown geometry}
+\textbf{Proposition 1.} Two nonzero observations at distinct absolute separations in an exactly known stream coordinate determine $A=2GM/V$ and $q=a^2+b^2$. The full equivalence class has these two quantities fixed.
+
+\textit{Proof.} The reciprocal $-s/k(s)=(s^2+q)/A$ is affine in $s^2$. Its slope and intercept recover both quantities. Substitution proves sufficiency. A sample at $s=0$ supplies no constraint. Squaring away the sign of $s$ before forming this reciprocal would lose the orientation convention. $\square$
+
+For independent unknown impact distances $b_j$, suppose several encounters probe a common $a$ and each determines its $q_j$. The exact feasible interval is
+\begin{equation}
+ 0\le a\le\sqrt{\min_j q_j}.
+\end{equation}
+Necessity follows from $b_j^2\ge0$ and sufficiency from $b_j=\sqrt{q_j-a^2}$. Exact amplitudes must also satisfy any imposed shared speed and mass constraints. If $b_j$ is bounded between $l_j$ and $u_j$, intersect the intervals $[q_j-u_j^2,q_j-l_j^2]$ with $[0,\infty)$ for the squared radius. An empty intersection rejects the assumed geometry.
+
+\textbf{Proposition 2.} Consider a common unknown transverse location $z\in\mathbb R^d$ and known offsets $c_j$ with $q_j=a^2+\|z-c_j\|^2$. Let $B$ have rows $(c_j-c_1)^T$, $j>1$, and let $h_j=(\|c_j\|^2-\|c_1\|^2-q_j+q_1)/2$. For consistent data of full column rank, $z$ and $a$ are unique. Otherwise set $d_0=\operatorname{dist}(c_1,\{z:Bz=h\})$. Every radius in $[0,\sqrt{q_1-d_0^2}]$ is feasible.
+
+\textit{Proof.} Subtraction gives $Bz=h$. With full rank the first equation fixes the nonnegative square root. Otherwise project $c_1$ onto the affine solution space. Moving a distance $t$ along any unit null vector from this projection gives squared distance $d_0^2+t^2$. Taking $t^2=q_1-d_0^2-a^2$ constructs every claimed radius. Orthogonality excludes larger ones. $\square$
+
+This is a shared Euclidean offset model. Distinct Galactic streams do not automatically have this geometry. Parallel tracks with known offsets provide an ideal example. If the errors in each $q_j$ are at most $\epsilon$, full rank gives $\|\delta z\|\le\sqrt{m-1}\epsilon/\sigma_{\min}(B)$ for $m$ tracks by least squares. Expanding the squared distance bounds $|\delta a^2|$ by $\epsilon+2\|z-c_1\|\|\delta z\|+\|\delta z\|^2$. This bound also holds after clipping negative estimates of $a^2$ to zero.
+\newpage
+\sect{3. Correlated streams and minimax risk}
+Stack all measured kicks in $Y\sim N(\mu(\theta,g)+X\beta,C)$, with known positive definite $C$, unrestricted linear nuisance coefficients $\beta$, unknown geometry $g$ and scalar target $a(\theta)$. Assume independent choice of the nuisance coefficients at each hypothesis. Let $W^TW=C^{-1}$ and $P$ be orthogonal projection away from the columns of $WX$.
+
+\textbf{Theorem.} For any two allowed physical configurations with target gap $\Delta$ and $D=\|PW(\mu_1-\mu_0)\|$, every measurable estimator satisfies
+\begin{equation}
+ \sup_{\theta,g,\beta} \mathbb E(\widehat a-a)^2
+ \ \ge\ \tfrac12\Delta^2\Phi(-D/2).
+\end{equation}
+Here $\Phi$ is the standard normal distribution function. For fixed target values one may replace $D$ by its infimum over feasible pairs of geometries. The covariance must remain common across the pair.
+
+\textit{Proof.} Choose the difference in nuisance coefficients to cancel the orthogonal complement of $PW(\mu_1-\mu_0)$ in the whitened mean difference. This is possible by the definition of the column space. For the resulting densities $p_0,p_1$, the larger risk dominates their arithmetic mean. Lower bound both integrands using $\min(p_0,p_1)$ and use
+\[
+ ((t-a_0)^2+(t-a_1)^2)/2=(t-(a_0+a_1)/2)^2+\Delta^2/4.
+\]
+In whitened coordinates the two densities cross on the perpendicular bisector. Integrating the smaller density over both half-spaces gives $2\Phi(-D/2)$ by one-dimensional projection. At $D=0$ the integral is one. Continuity along a minimizing sequence handles nonattainment. This is a two-point argument [3]. $\square$
+
+For a pair with identical laws, the midpoint also attains the lower bound on that pair. Taking $a_0=0$, $a_1=80$ pc and the geometries of Figure 1 proves the 40 pc statement. It is a worst-case lower bound, not an error bar for an individual observed star.
+
+\sect{4. When additional streams help}
+For block-diagonal covariance with separate nuisance coefficients, squared separations add for each fixed pair. With coupled geometry the infimum of the sum need not equal the sum of separate infima. For $m$ identical scalar contrasts of magnitude $d$, equal noise $\sigma$ and equicorrelation $-1/(m-1)<\rho<1$, the all-ones eigenvector gives
+\[
+ D^2=\frac{m d^2}{\sigma^2[1+(m-1)\rho]}.
+\]
+Thus a common positive correlation caps the information even as $m$ grows. A free common intercept would remove this specific contrast entirely.
+\newpage
+\sect{5. Conditional exclusion and its limits}
+Fix a finite bank of $K$ nonzero whitened projected unit-mass templates $t_j=PWf_j$. For each define $m_j=t_j^TWY/\|t_j\|^2$ and $s_j=1/\|t_j\|$. Under the common noise model, $m_j$ measures the projection of the mean onto the template. A simultaneous family of intervals is
+\begin{equation}
+ m_j\pm s_j\Phi^{-1}(1-\alpha/(2K)).
+\end{equation}
+Each standardized centered estimate is standard normal. The union bound controls the probability that any interval misses its projection, regardless of correlations. If the true signal is a single template times a mass, that template's projection is the mass. For unknown geometry retain the union over admissible templates. Zero projected templates give no finite bound. A grid does not control interpolation without additional estimates.
+
+For $a>0$ the central Plummer density is $3M/(4\pi a^3)$ by the spherical Poisson equation. Scaling the interval gives a density interval only at that fixed radius. A point mass has no finite central density. If speed is unrestricted the impulse depends only on $M/V$ and this mass interpretation fails.
+
+\fig{.90}{bands.pdf}{\textbf{Figure 2.} Sensitivity of upper endpoints to centre and covariance for the 67 positions in [4]. The two covariance models and their failed global fit checks are given in Paper II. The curves are model diagnostics, not observational exclusions.}
+
+\sect{6. Interpretation}
+The linked-offset result identifies what must be measured externally to turn several ambiguous observations into a determinate radius. A useful design needs both a well-conditioned offset matrix and a velocity field that constrains each width. Full orbital inference can use information discarded by the frozen longitudinal approximation [2].
+\ack
+{\small [1] D. Erkal and V. Belokurov (2015), arXiv:1507.05625.\par
+[2] T. Hilmi et al. (2024), arXiv:2404.02953.\par
+[3] A. B. Tsybakov (2009), \textit{Introduction to Nonparametric Estimation}, Ch. 2, Springer.\par
+[4] Y. Huang et al. (2019), ApJ 877, 13, doi:10.3847/1538-4357/ab158a.}
+\end{document}
