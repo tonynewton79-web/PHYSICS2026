@@ -1,0 +1,83 @@
+\input{header}
+\begin{document}
+\heading{II. Observational astrophysics}{Gravitational Fingerprints of Invisible Matter: Inverse Reconstruction of Dark Substructure Using Gaia and DESI}
+\textbf{Application to GD-1.} A test of velocity calibration, contamination and conditional mass sensitivity.
+
+\textbf{Abstract.} We compare a radial-velocity trend fitted to 67 published GD-1 candidates with 155 selected objects in the DESI Early Data Release. The median difference is $-8.19$ km/s. Nine positional pairs yield a weighted difference of $-5.72\pm2.53$ km/s, conditional on the reported errors. A three-component likelihood assigns an effective 44.5 objects to a broad field distribution. Neither an isolated perturber nor its mass is established. Tests of 112 longitudinal templates show how strongly upper endpoints depend on location and covariance. Both baseline covariance choices fail a global goodness-of-fit test at the 5 percent level.
+\sect{1. Samples and provenance}
+Huang et al. [1] combined Gaia DR2 astrometry with SDSS and LAMOST spectroscopy. We use all 67 rows of their Table 4, retaining the original line-of-sight velocities and errors. In particular, preliminary later Gaia cross-identifications do not enter the velocity fit. Positions are rotated into the GD-1 frame with the matrix in data.py [2]. Longitudes span $-81.92^\circ$ to $1.18^\circ$. The median quoted error is 6.92 km/s.
+
+The DESI comparison uses the 261 distinct target identifiers in Valluri et al. [3], Table 4. The rotated coordinates agree within $0.000022^\circ$. We reserve the nine positions within three arcseconds of a Huang object for a paired check. We require $-4<[\mathrm{Fe/H}]<-1.8$, absolute stream latitude below $1.5^\circ$, longitude within the training range, and a positive radial-velocity uncertainty. The 155 survivors are regional objects. The cut does not confirm membership. There is no radial-velocity cut in this selection.
+
+The larger Jarvis et al. [4] catalogue motivated the component widths. Its published Table 6 reports 608 combined selections, with 421 and 185 above separate component thresholds. A sum of probabilities can exceed one half even if neither probability does. The combined count is therefore compatible with two additional ambiguous objects. We recovered repository metadata but could not verify the individual DR2 rows. No DR2 member-level analysis is claimed.
+\newpage
+\sect{2. Frame transformation and paired measurements}
+For longitude $l$ in degrees let $u=(l+40)/45$. Fit a common cubic $m(u)$ to the Huang velocities by iterative reweighting of a two-normal mixture. We use fixed conditional weights $(0.7,0.3)$, intrinsic widths $(2.49,6.13)$ km/s [4] and add each reported variance to both components. At each step the regression weight is the posterior mean inverse variance. The initial fit has equal weights. No velocity zero point is fitted to DESI at this stage.
+
+Given the Galactic unit sightline $n_i$ and adopted solar velocity $v_\odot=(12.9,245.6,7.78)$ km/s, define
+\[
+ z_i=Y_{\mathrm{GSR},i}-m(u_i)-n_i^Tv_\odot .
+\]
+Table 4 of [3] already includes a 0.93 km/s systematic correction. We apply no second correction. Alternative solar vectors below are sensitivity choices, not measured values.
+\begin{center}
+\begin{tabular}{lr}
+\toprule Solar vector (km/s)&Median $z$ (km/s)\\\midrule
+$(12.9,245.6,7.78)$ & $-8.19$\\
+$(11,244,7)$ & $-7.97$\\
+$(11.1,232.24,7.25)$ & $-5.42$\\
+$(11.1,252.24,7.25)$ & $-9.28$\\\bottomrule
+\end{tabular}
+\end{center}
+For the nine distinct positional pairs replace the cubic by the measured Huang velocity. Weight the differences by the reciprocal sum of their two variances. The mean is $-5.72$ km/s with formal standard error $2.53$ km/s. The median is $-4.19$ km/s. These quantities are vulnerable to binaries, catalogue-specific errors and small sample size. The design with columns $[1,n_x,n_y,n_z]$ has singular values 17.414, 2.584, 0.249 and 0.132 in the selected sample. A constant offset and a change of solar vector can consequently be difficult to separate. None of the four choices removes the median difference.
+\sect{3. A broad field population}
+Let $e_i$ denote the DESI uncertainty and $N(x;m,v)$ a normal density with variance $v$. Model the data with the conditional density
+\[
+ (1-f)\sum_{j=1}^2 w_j N(z_i;d_i,e_i^2+\sigma_j^2)
+ +fN(Y_{\mathrm{GSR},i};0,e_i^2+S^2),
+\]
+where $d_i=d_0+d_1(l_i+25)/25$. The field density uses the absolute velocity. We optimize from three initial intercepts with $0.001\le f\le0.999$, $|d_0|\le50$ and $|d_1|\le40$ km/s. The field is a simple contamination proxy. Its weights are conditional on selection.
+\newpage
+\sect{4. Residual structure}
+For fixed $S=120$ km/s the intercept-only fit gives $d_0=-9.71$ km/s. With a free slope the solution gives $d_0=-9.67$, $d_1=-0.27$ km/s, $f=0.287$. The log likelihood increases by only 0.041. The posterior totals are 77.05 cold, 33.44 hot and 44.50 field. Rounding accounts for the small discrepancy in their sum. The constant fitted offset ranges from $-9.75$ to $-9.70$ km/s as $S$ varies from 80 to 180 km/s. This sensitivity test does not address an asymmetric foreground.
+\fig{1}{velocity.pdf}{\textbf{Figure 1.} Left, selected regional observations. Right, residuals against the fixed Huang forecast. Blue to red indicates increasing field probability. The black line gives the fitted shift. For clarity 36 observations outside $\pm42$ km/s are omitted from this panel only.}
+\textbf{Local searches.} The earlier fixed-forecast diagnostic clipped $z_i/\sqrt{e_i^2+4^2}$ to $[-2,2]$ and scanned 28 centres from $-65^\circ$ to $-11^\circ$ in two-degree steps. For widths 1, 2 and 4 degrees it used even and odd kernels $1/(1+x^2)$ and $x/(1+x^2)$, where $x$ is the offset in width units. Each score divides the inner product by the norm of elementwise data-template products. None of 50,000 random sign flips exceeded the observed absolute maximum of 5.122.
+
+That test assumes symmetry about the fixed forecast. The coherent shift violates its premise. Projecting both clipped scores and templates off a constant, linear or cubic background gave approximate sign-flip tail fractions of 0.200, 0.746 and 0.694 respectively. These are post hoc checks with fitted residuals. They are neither exact probabilities nor an independent replication. The same EDR sample was used during development. A meaningful confirmation requires new measurements.
+
+The target at $-27.36^\circ$ differs from its leave-one-out forecast by $+33.41$ km/s. A single spectrum cannot separate a gravitational kick from binary motion or catalogue error. We therefore retain the object and make no physical attribution.
+\newpage
+\sect{5. A common-time stream in a rotating potential}
+We integrate massless tracers with a Hernquist bulge, a Miyamoto--Nagai disc, a spherical NFW halo and a rotating softened quadrupole. In kpc and km/s the potential is
+\begin{align*}
+ \Phi={}&-\frac{GM_b}{r+0.5}
+ -\frac{GM_d}{\sqrt{R^2+(3+\sqrt{z^2+0.28^2})^2}}
+ -\frac{GM_h\log(1+r/16)}{r}\\
+ &-9GM_q\frac{(x^2-y^2)\cos 2\psi+2xy\sin2\psi}{(r^2+9)^{5/2}} .
+\end{align*}
+Here $R^2=x^2+y^2$, $r^2=R^2+z^2$, $\psi=40t+0.45$ with time in kpc per km/s. The four mass normalizations in order are $(5,68,600,10)\times10^9 M_\odot$. The halo normalization is a scale mass. These parameters illustrate a dynamical control, with no claim of a best Galactic fit.
+
+We start the progenitor at longitude $-35^\circ$, latitude zero and distance 8.5 kpc. In the local stream basis its Galactocentric velocity is $(-43,-268,0)$ km/s. The Sun's position is $(-8.2,0,0.02)$ kpc in the adopted Galactic axes. We integrate backwards by 0.6 time units, then forwards to the present. At 60 epochs we release four tracers on each side at Galactocentric radial offsets of 50 pc, with Gaussian velocity scatter 0.6 km/s per component (seed 350). Each tracer evolves from release to the same epoch.
+\fig{.93}{stream.pdf}{\textbf{Figure 2.} The 480-tracer snapshots nearly overlap. With the same random offsets and present progenitor, the paired RMS separation is 5.04 pc. Halving the integration step changes positions by 0.00190 pc RMS.}
+The prescribed releases omit self-gravity, evolving tidal radii and mass loss. The two runs use different past progenitor paths. The comparison tests numerical sensitivity to a bar in this chosen setup and cannot explain a specific observed feature.
+\newpage
+\sect{6. Conditional mass and density limits}
+Following Paper I, we whiten the 67 Huang velocities, project away a cubic and test signed longitudinal impulse templates. The assumed distance is 8.5 kpc, $V=200$ km/s, $b=60$ pc, and $s=8500(l-l_0)$ pc for the angular difference in radians. We assume the entire longitudinal kick appears in the observed velocity. The template per unit mass is $-2Gs/[V(s^2+b^2+a^2)]$. Real projection and orbital response are unknown. The 28 centres of Section 4 and four radii give 112 cases. Model A uses independent variances $e_i^2+3.09^2$. Model B adds $25\exp(-|l_i-l_j|/5^\circ)$ in squared velocity units.
+
+For each covariance separately we invert simultaneous Gaussian intervals at 95 percent family coverage, using critical value 3.511. The maximum absolute scores are 3.424 and 2.459. All intervals include zero. Below are the largest upper endpoints over centres, in millions of solar masses, and the Model A density conversion $3M/(4\pi a^3)$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule $a$ (pc)& A & B & A density ($M_\odot$/pc$^3$)\\\midrule
+0&136.49&265.25&undefined\\
+20&136.60&265.40&4076.28\\
+80&138.28&267.64&64.47\\
+160&143.58&274.80&8.37\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Critical limitation.} The cubic-only residual sums are 105.30 and 90.29 on 63 degrees of freedom ($p=0.00067$ and $0.0137$). This challenges both baseline models. We do not report physical exclusions. No simultaneous claim across covariance choices, unknown trajectories or continuous centres follows. The calculations identify where better data would matter most.
+\ack
+{\small [1] Huang et al. (2019), ApJ 877, 13, doi:10.3847/1538-4357/ab158a.\par
+[2] Koposov, Rix and Hogg (2010), ApJ 712, 260.\par
+[3] Valluri et al. (2025), ApJ 980, 71, doi:10.3847/1538-4357/ada690.\par
+[4] Jarvis et al. (2026), arXiv:2604.20958v1, Tables 5--7.\par
+[5] Newton, T., companion Paper I, Sections 3--5, this release.}
+\end{document}

@@ -1,0 +1,21 @@
+name: DARKTRACE
+on:
+  push:
+    branches: [phy-010-darktrace]
+  pull_request:
+    paths: ['problems/PHY-010-DARKTRACE/**']
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra
+      - working-directory: problems/PHY-010-DARKTRACE
+        run: |
+          python -m pip install -r requirements.txt
+          bash run.sh
